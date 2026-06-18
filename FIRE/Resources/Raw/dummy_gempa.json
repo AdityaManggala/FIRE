@@ -1,0 +1,186 @@
+{
+  "Infogempa": {
+    "gempa": [
+      {
+        "Tanggal": "18 Jun 2026",
+        "Jam": "14:23:05 WIB",
+        "DateTime": "2026-06-18T07:23:05+00:00",
+        "Coordinates": "-2.95,119.84",
+        "Lintang": "2.95 LS",
+        "Bujur": "119.84 BT",
+        "Magnitude": "7.8",
+        "Kedalaman": "10 km",
+        "Wilayah": "28 km BaratDaya PALU-SULTENG",
+        "Potensi": "Berpotensi tsunami"
+      },
+      {
+        "Tanggal": "18 Jun 2026",
+        "Jam": "11:45:30 WIB",
+        "DateTime": "2026-06-18T04:45:30+00:00",
+        "Coordinates": "-3.43,128.17",
+        "Lintang": "3.43 LS",
+        "Bujur": "128.17 BT",
+        "Magnitude": "6.5",
+        "Kedalaman": "18 km",
+        "Wilayah": "42 km TimurLaut AMBON-MALUKU",
+        "Potensi": "Berpotensi tsunami"
+      },
+      {
+        "Tanggal": "18 Jun 2026",
+        "Jam": "09:12:44 WIB",
+        "DateTime": "2026-06-18T02:12:44+00:00",
+        "Coordinates": "-8.23,115.50",
+        "Lintang": "8.23 LS",
+        "Bujur": "115.50 BT",
+        "Magnitude": "5.4",
+        "Kedalaman": "35 km",
+        "Wilayah": "15 km Selatan DENPASAR-BALI",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "18 Jun 2026",
+        "Jam": "06:58:11 WIB",
+        "DateTime": "2026-06-18T23:58:11+00:00",
+        "Coordinates": "-0.53,98.47",
+        "Lintang": "0.53 LS",
+        "Bujur": "98.47 BT",
+        "Magnitude": "7.2",
+        "Kedalaman": "12 km",
+        "Wilayah": "65 km BaratDaya PADANG-SUMBAR",
+        "Potensi": "Berpotensi tsunami"
+      },
+      {
+        "Tanggal": "17 Jun 2026",
+        "Jam": "22:34:09 WIB",
+        "DateTime": "2026-06-17T15:34:09+00:00",
+        "Coordinates": "-5.52,104.58",
+        "Lintang": "5.52 LS",
+        "Bujur": "104.58 BT",
+        "Magnitude": "5.8",
+        "Kedalaman": "45 km",
+        "Wilayah": "80 km Selatan BANDAR LAMPUNG-LAMPUNG",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "17 Jun 2026",
+        "Jam": "19:17:55 WIB",
+        "DateTime": "2026-06-17T12:17:55+00:00",
+        "Coordinates": "-10.12,123.60",
+        "Lintang": "10.12 LS",
+        "Bujur": "123.60 BT",
+        "Magnitude": "6.1",
+        "Kedalaman": "22 km",
+        "Wilayah": "95 km Selatan KUPANG-NTT",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "17 Jun 2026",
+        "Jam": "15:03:28 WIB",
+        "DateTime": "2026-06-17T08:03:28+00:00",
+        "Coordinates": "1.38,126.05",
+        "Lintang": "1.38 LU",
+        "Bujur": "126.05 BT",
+        "Magnitude": "5.0",
+        "Kedalaman": "78 km",
+        "Wilayah": "112 km Tenggara BITUNG-SULUT",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "17 Jun 2026",
+        "Jam": "12:41:03 WIB",
+        "DateTime": "2026-06-17T05:41:03+00:00",
+        "Coordinates": "-6.87,105.28",
+        "Lintang": "6.87 LS",
+        "Bujur": "105.28 BT",
+        "Magnitude": "5.3",
+        "Kedalaman": "55 km",
+        "Wilayah": "32 km BaratDaya PANDEGLANG-BANTEN",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "17 Jun 2026",
+        "Jam": "08:22:47 WIB",
+        "DateTime": "2026-06-17T01:22:47+00:00",
+        "Coordinates": "-2.08,99.14",
+        "Lintang": "2.08 LS",
+        "Bujur": "99.14 BT",
+        "Magnitude": "7.5",
+        "Kedalaman": "15 km",
+        "Wilayah": "120 km BaratDaya KEPULAUAN MENTAWAI-SUMBAR",
+        "Potensi": "Berpotensi tsunami"
+      },
+      {
+        "Tanggal": "16 Jun 2026",
+        "Jam": "23:55:18 WIB",
+        "DateTime": "2026-06-16T16:55:18+00:00",
+        "Coordinates": "-4.01,122.56",
+        "Lintang": "4.01 LS",
+        "Bujur": "122.56 BT",
+        "Magnitude": "5.6",
+        "Kedalaman": "30 km",
+        "Wilayah": "47 km TimurLaut KENDARI-SULTRA",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "16 Jun 2026",
+        "Jam": "20:18:33 WIB",
+        "DateTime": "2026-06-16T13:18:33+00:00",
+        "Coordinates": "-8.75,116.35",
+        "Lintang": "8.75 LS",
+        "Bujur": "116.35 BT",
+        "Magnitude": "6.8",
+        "Kedalaman": "8 km",
+        "Wilayah": "55 km Selatan MATARAM-NTB",
+        "Potensi": "Berpotensi tsunami"
+      },
+      {
+        "Tanggal": "16 Jun 2026",
+        "Jam": "17:06:12 WIB",
+        "DateTime": "2026-06-16T10:06:12+00:00",
+        "Coordinates": "2.31,96.82",
+        "Lintang": "2.31 LU",
+        "Bujur": "96.82 BT",
+        "Magnitude": "5.1",
+        "Kedalaman": "62 km",
+        "Wilayah": "38 km BaratLaut SINABANG-ACEH",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "16 Jun 2026",
+        "Jam": "13:42:50 WIB",
+        "DateTime": "2026-06-16T06:42:50+00:00",
+        "Coordinates": "-1.87,134.92",
+        "Lintang": "1.87 LS",
+        "Bujur": "134.92 BT",
+        "Magnitude": "5.9",
+        "Kedalaman": "20 km",
+        "Wilayah": "72 km TimurLaut MANOKWARI-PAPBAR",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "16 Jun 2026",
+        "Jam": "10:30:07 WIB",
+        "DateTime": "2026-06-16T03:30:07+00:00",
+        "Coordinates": "-7.91,110.38",
+        "Lintang": "7.91 LS",
+        "Bujur": "110.38 BT",
+        "Magnitude": "5.2",
+        "Kedalaman": "42 km",
+        "Wilayah": "18 km Selatan YOGYAKARTA-DIY",
+        "Potensi": "Tidak berpotensi tsunami"
+      },
+      {
+        "Tanggal": "15 Jun 2026",
+        "Jam": "21:15:39 WIB",
+        "DateTime": "2026-06-15T14:15:39+00:00",
+        "Coordinates": "-4.68,129.87",
+        "Lintang": "4.68 LS",
+        "Bujur": "129.87 BT",
+        "Magnitude": "7.1",
+        "Kedalaman": "14 km",
+        "Wilayah": "88 km Selatan KOTA AMBON-MALUKU",
+        "Potensi": "Berpotensi tsunami"
+      }
+    ]
+  }
+}

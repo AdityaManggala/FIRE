@@ -119,8 +119,9 @@ public partial class MainDashboardPage : ContentPage
     {
         try
         {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-            var json = await http.GetStringAsync("https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json");
+            using var stream = await FileSystem.OpenAppPackageFileAsync("dummy_gempa.json");
+            using var reader = new StreamReader(stream);
+            var json = await reader.ReadToEndAsync();
             var resp = JsonSerializer.Deserialize<BmkgResponse>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
             if (resp?.Infogempa?.gempa is { Count: > 0 } list)
