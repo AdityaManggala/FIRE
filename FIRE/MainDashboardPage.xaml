@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FIRE.MainDashboardPage"
+             BackgroundColor="#0F172A"
+             Title="Monitoring Tsunami">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="20" MaximumWidthRequest="640" HorizontalOptions="Center">
+
+            <!-- HEADER -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="🌊 SISTEM MONITORING KEBENCANAAN TSUNAMI"
+                       FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                <Label Text="Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)"
+                       FontSize="13" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                <Label x:Name="LabelOperator" Text="" FontSize="12" TextColor="#38BDF8" HorizontalOptions="Center" Margin="0,4,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- INPUT SENSOR -->
+            <Frame BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="14" Padding="18" HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📡 DATA SENSOR GEMPA &amp; Arus Air Laut (HIPOTETIS)" FontAttributes="Bold" FontSize="15" TextColor="White"/>
+
+                    <Label x:Name="LblMag" Text="Magnitudo Gempa: 7.0 SR" TextColor="#E2E8F0" FontSize="13"/>
+                    <Slider x:Name="SliderMag" Minimum="4.5" Maximum="9.5" Value="7.0" MinimumTrackColor="#38BDF8" ThumbColor="#38BDF8" ValueChanged="OnSliderChanged"/>
+
+                    <Label x:Name="LblDepth" Text="Kedalaman Gempa: 20 km" TextColor="#E2E8F0" FontSize="13"/>
+                    <Slider x:Name="SliderDepth" Minimum="0" Maximum="700" Value="20" MinimumTrackColor="#38BDF8" ThumbColor="#38BDF8" ValueChanged="OnSliderChanged"/>
+
+                    <Label x:Name="LblDist" Text="Jarak Episentrum ke Pantai: 80 km" TextColor="#E2E8F0" FontSize="13"/>
+                    <Slider x:Name="SliderDist" Minimum="0" Maximum="500" Value="80" MinimumTrackColor="#38BDF8" ThumbColor="#38BDF8" ValueChanged="OnSliderChanged"/>
+
+                    <Label x:Name="LblSea" Text="Kenaikan Muka Air Laut: 1.5 m" TextColor="#E2E8F0" FontSize="13"/>
+                    <Slider x:Name="SliderSea" Minimum="0" Maximum="6" Value="1.5" MinimumTrackColor="#38BDF8" ThumbColor="#38BDF8" ValueChanged="OnSliderChanged"/>
+
+                    <Button Text="🔍 ANALISIS ANCAMAN TSUNAMI" FontAttributes="Bold" BackgroundColor="#2563EB" TextColor="White"
+                            CornerRadius="10" Margin="0,8,0,0" Clicked="OnAnalyzeClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- REAL-TIME EARTHQUAKE MAP & STATUS -->
+            <Frame BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="14" Padding="18" HasShadow="False">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🗺️ PETA GEMPA REAL-TIME &amp; STATUS BMKG" FontAttributes="Bold" FontSize="15" TextColor="White"/>
+                        <Button Grid.Column="1" Text="🔄 Update" FontSize="11" HeightRequest="32" Padding="8,0" BackgroundColor="#0F172A" BorderColor="#334155" BorderWidth="1" TextColor="#38BDF8" CornerRadius="8" Clicked="OnRefreshEarthquakeClicked"/>
+                    </Grid>
+
+                    <!-- Peta (WebView) -->
+                    <Frame BackgroundColor="#0F172A" BorderColor="#334155" HeightRequest="300" Padding="0" CornerRadius="10" HasShadow="False">
+                        <WebView x:Name="MapWebView" HorizontalOptions="Fill" VerticalOptions="Fill" MinimumHeightRequest="300"/>
+                    </Frame>
+
+                    <!-- Status Gempa Utama (Terbaru) -->
+                    <Frame BackgroundColor="#0F172A" BorderColor="#334155" Padding="12" CornerRadius="10" HasShadow="False">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" x:Name="LblEqLocation" Text="Memuat data gempa..." FontAttributes="Bold" FontSize="13" TextColor="#38BDF8" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                <Label Grid.Column="1" x:Name="LblEqTime" Text="--" FontSize="11" TextColor="#94A3B8" VerticalOptions="Center"/>
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#334155"/>
+
+                            <!-- Parameter Gempa -->
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Magnitudo" FontSize="11" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                                    <Label x:Name="LblEqMag" Text="-- SR" FontSize="16" FontAttributes="Bold" TextColor="#EF4444" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Kedalaman" FontSize="11" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                                    <Label x:Name="LblEqDepth" Text="-- km" FontSize="16" FontAttributes="Bold" TextColor="#F59E0B" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Potensi Tsunami" FontSize="11" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                                    <Label x:Name="LblEqTsunami" Text="--" FontSize="11" FontAttributes="Bold" TextColor="#38BDF8" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#334155"/>
+
+                            <!-- Koordinat -->
+                            <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                                <Label Text="📍 Koordinat:" FontSize="11" TextColor="#94A3B8"/>
+                                <Label x:Name="LblEqCoords" Text="-- LU/LS, -- BT" FontSize="11" TextColor="#E2E8F0" FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Daftar Gempa Terkini Lainnya -->
+                    <Label Text="Daftar 15 Gempa Terbaru (M 5.0+):" FontAttributes="Bold" FontSize="12" TextColor="#94A3B8" Margin="0,4,0,0"/>
+
+                    <!-- CollectionView Gempa -->
+                    <Frame BackgroundColor="#0F172A" BorderColor="#334155" Padding="2" CornerRadius="10" HasShadow="False" HeightRequest="160">
+                        <CollectionView x:Name="CollRecentEarthquakes" SelectionMode="Single" SelectionChanged="OnRecentEarthquakeSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="10" ColumnSpacing="10">
+                                        <!-- Mag Badge -->
+                                        <Frame Grid.Column="0" BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="8" Padding="6,4" HasShadow="False" WidthRequest="50" HeightRequest="32" VerticalOptions="Center">
+                                            <Label Text="{Binding MagnitudeText}" FontSize="11" FontAttributes="Bold" TextColor="{Binding MagnitudeColor}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                        </Frame>
+                                        <!-- Info -->
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding Wilayah}" FontSize="12" FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation"/>
+                                            <Label Text="{Binding WaktuText}" FontSize="10" TextColor="#94A3B8"/>
+                                        </VerticalStackLayout>
+                                        <!-- Depth -->
+                                        <Label Grid.Column="2" Text="{Binding Kedalaman}" FontSize="11" TextColor="#38BDF8" VerticalOptions="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- HASIL ANN & FUZZY (sejajar) -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Frame Grid.Column="0" BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="14" Padding="16" HasShadow="False">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🧠 ANN (Backprop)" FontSize="12" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                        <Label x:Name="LblAnn" Text="--" FontSize="30" FontAttributes="Bold" TextColor="#38BDF8" HorizontalOptions="Center"/>
+                        <Label Text="prediksi risiko" FontSize="11" TextColor="#64748B" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Grid.Column="1" x:Name="FrameFuzzy" BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="14" Padding="16" HasShadow="False">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🔢 FUZZY LOGIC" FontSize="12" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                        <Label x:Name="LblFuzzyCat" Text="--" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label x:Name="LblFuzzyScore" Text="skor --/100" FontSize="11" TextColor="#64748B" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- PENJELASAN NLP -->
+            <Frame BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="14" Padding="18" HasShadow="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="💬 PENJELASAN AI (NLP - Gemini)" FontAttributes="Bold" FontSize="15" TextColor="White"/>
+                    <Label Text="Interpretasi bahasa awam dari hasil ANN &amp; Fuzzy di atas." FontSize="11" TextColor="#94A3B8"/>
+                    <ActivityIndicator x:Name="NlpLoading" IsRunning="False" IsVisible="False" Color="#38BDF8" HorizontalOptions="Start"/>
+                    <Label x:Name="LblNlp" Text="Tekan 'ANALISIS' untuk mendapatkan penjelasan." FontSize="14" TextColor="#E2E8F0" LineHeight="1.35"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- PENGATURAN API -->
+            <Button x:Name="BtnToggleSettings" Text="⚙️ Pengaturan API Key" BackgroundColor="Transparent" TextColor="#94A3B8" Clicked="OnToggleSettings"/>
+            <Frame x:Name="FrameSettings" IsVisible="False" BackgroundColor="#1E293B" BorderColor="#334155" CornerRadius="14" Padding="16" HasShadow="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Google Gemini API Key" FontAttributes="Bold" TextColor="White" FontSize="13"/>
+                    <Label Text="Dapatkan gratis di aistudio.google.com/apikey lalu tempel di bawah." FontSize="11" TextColor="#94A3B8"/>
+                    <Entry x:Name="EntryApiKey" Placeholder="AIza..." IsPassword="True" BackgroundColor="#0F172A" TextColor="White"/>
+                    <Button Text="💾 Simpan Key" BackgroundColor="#10B981" TextColor="White" CornerRadius="8" Clicked="OnSaveKey"/>
+                    <Label x:Name="LblKeyStatus" Text="" FontSize="12" TextColor="#38BDF8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="🚪 Keluar (Logout)" BackgroundColor="Transparent" TextColor="#EF4444" Clicked="OnLogout" Margin="0,4,0,20"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
