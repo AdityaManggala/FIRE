@@ -47,6 +47,22 @@
                         <Button Grid.Column="1" Text="🔄 Update" FontSize="11" HeightRequest="32" Padding="8,0" BackgroundColor="#0F172A" BorderColor="#334155" BorderWidth="1" TextColor="#38BDF8" CornerRadius="8" Clicked="OnRefreshEarthquakeClicked"/>
                     </Grid>
 
+                    <!-- Sumber Data Toggle -->
+                    <Frame BackgroundColor="#0F172A" BorderColor="#334155" CornerRadius="10" Padding="4" HasShadow="False">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                            <Button x:Name="BtnSrcDummy" Grid.Column="0" Text="📁 Data Dummy (Lokal)"
+                                    FontSize="11" FontAttributes="Bold" HeightRequest="34" Padding="6,0"
+                                    BackgroundColor="#2563EB" TextColor="White" CornerRadius="8"
+                                    Clicked="OnSelectDummySource"/>
+                            <Button x:Name="BtnSrcApi" Grid.Column="1" Text="🌐 API BMKG (Online)"
+                                    FontSize="11" FontAttributes="Bold" HeightRequest="34" Padding="6,0"
+                                    BackgroundColor="Transparent" TextColor="#64748B" CornerRadius="8"
+                                    BorderColor="#334155" BorderWidth="1"
+                                    Clicked="OnSelectApiSource"/>
+                        </Grid>
+                    </Frame>
+                    <Label x:Name="LblDataSource" Text="Sumber: Data Dummy Lokal (dummy_gempa.json)" FontSize="10" TextColor="#64748B" HorizontalOptions="Center"/>
+
                     <!-- Peta (WebView) -->
                     <Frame BackgroundColor="#0F172A" BorderColor="#334155" HeightRequest="300" Padding="0" CornerRadius="10" HasShadow="False">
                         <WebView x:Name="MapWebView" HorizontalOptions="Fill" VerticalOptions="Fill" MinimumHeightRequest="300"/>

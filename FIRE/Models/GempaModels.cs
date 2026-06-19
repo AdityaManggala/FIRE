@@ -28,6 +28,8 @@ namespace FIRE.Models
         public string Potensi { get; set; } = string.Empty;
         public string Dirasakan { get; set; } = string.Empty;
         public string Shakemap { get; set; } = string.Empty;
+        public double JarakPantai { get; set; }
+        public double KenaikanAirLaut { get; set; }
 
         // Properti binding untuk antarmuka
         public string MagnitudeText => $"{Magnitude} SR";

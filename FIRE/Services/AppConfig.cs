@@ -12,7 +12,7 @@ namespace FIRE.Services
         private const string KEY_GEMINI = "gemini_api_key";
 
         // Model Gemini yang dipakai. Bisa diganti ke gemini-2.5-flash dll.
-        public const string GeminiModel = "gemini-2.0-flash";
+        public const string GeminiModel = "gemini-3.1-flash-lite";
 
         public static string GeminiApiKey
         {
